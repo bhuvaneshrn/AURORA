@@ -1,0 +1,88 @@
+<svg width="100%" viewBox="0 0 680 820" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>AURORA Multi-Agent Architecture</title>
+<desc>8-agent disaster response pipeline with ADK, MCP server, security layer, and React frontend</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #1a1a1a; }
+    .th  { font-size:14px; font-weight:500; }
+    .ts  { font-size:12px; }
+    .c-gray   rect { fill:#F1EFE8; stroke:#888780; }
+    .c-purple rect { fill:#EEEDFE; stroke:#534AB7; }
+    .c-coral  rect { fill:#FAECE7; stroke:#993C1D; }
+    .c-blue   rect { fill:#E6F1FB; stroke:#185FA5; }
+    .c-teal   rect { fill:#E1F5EE; stroke:#0F6E56; }
+    .c-amber  rect { fill:#FAEEDA; stroke:#854F0B; }
+    .c-red    rect { fill:#FCEBEB; stroke:#A32D2D; }
+    .c-gray   text { fill:#444441; }
+    .c-purple text { fill:#3C3489; }
+    .c-coral  text { fill:#712B13; }
+    .c-blue   text { fill:#0C447C; }
+    .c-teal   text { fill:#085041; }
+    .c-amber  text { fill:#633806; }
+    .c-red    text { fill:#791F1F; }
+    .arr { stroke:#888; fill:none; }
+  </style>
+</defs>
+
+<rect width="680" height="820" fill="white"/>
+<text class="th" x="340" y="28" text-anchor="middle" style="font-size:16px;fill:#1a1a1a">AURORA — Multi-Agent Architecture</text>
+<text class="ts" x="340" y="54" text-anchor="middle" style="fill:#666">External Data Sources</text>
+
+<g class="c-gray"><rect x="30" y="62" width="118" height="38" rx="6" stroke-width="0.5"/><text class="ts" x="89" y="85" text-anchor="middle">USGS / NOAA</text></g>
+<g class="c-gray"><rect x="158" y="62" width="118" height="38" rx="6" stroke-width="0.5"/><text class="ts" x="217" y="85" text-anchor="middle">NDMA / FEMA</text></g>
+<g class="c-gray"><rect x="286" y="62" width="118" height="38" rx="6" stroke-width="0.5"/><text class="ts" x="345" y="85" text-anchor="middle">Hospital Systems</text></g>
+<g class="c-gray"><rect x="414" y="62" width="118" height="38" rx="6" stroke-width="0.5"/><text class="ts" x="473" y="85" text-anchor="middle">Social Media</text></g>
+<g class="c-gray"><rect x="542" y="62" width="108" height="38" rx="6" stroke-width="0.5"/><text class="ts" x="596" y="85" text-anchor="middle">IoT Sensors</text></g>
+
+<line x1="89" y1="100" x2="89" y2="128" class="arr" marker-end="url(#arrow)" stroke-width="0.8"/>
+<line x1="217" y1="100" x2="217" y2="128" class="arr" marker-end="url(#arrow)" stroke-width="0.8"/>
+<line x1="345" y1="100" x2="345" y2="128" class="arr" marker-end="url(#arrow)" stroke-width="0.8"/>
+<line x1="473" y1="100" x2="473" y2="128" class="arr" marker-end="url(#arrow)" stroke-width="0.8"/>
+<line x1="596" y1="100" x2="596" y2="128" class="arr" marker-end="url(#arrow)" stroke-width="0.8"/>
+
+<g class="c-purple"><rect x="30" y="128" width="620" height="48" rx="8" stroke-width="0.5"/><text class="th" x="340" y="148" text-anchor="middle">Custom AURORA MCP Server</text><text class="ts" x="340" y="166" text-anchor="middle">fetch_usgs · dispatch_resource · calculate_route · get_incidents · send_notification · assess_hospitals</text></g>
+<line x1="340" y1="176" x2="340" y2="204" class="arr" marker-end="url(#arrow)" stroke-width="1"/>
+
+<g class="c-coral"><rect x="140" y="204" width="400" height="48" rx="8" stroke-width="0.5"/><text class="th" x="340" y="224" text-anchor="middle">Crisis Commander (SequentialAgent)</text><text class="ts" x="340" y="242" text-anchor="middle">Gemini 2.0 Flash · ADK Runner · InMemorySessionService</text></g>
+<line x1="340" y1="252" x2="340" y2="272" class="arr" marker-end="url(#arrow)" stroke-width="1"/>
+
+<text class="ts" x="340" y="268" text-anchor="middle" style="fill:#999">Phase 1: ParallelAgent</text>
+<line x1="160" y1="272" x2="520" y2="272" stroke="#ccc" stroke-width="0.5"/>
+<line x1="216" y1="272" x2="216" y2="292" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="464" y1="272" x2="464" y2="292" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+<g class="c-blue"><rect x="60" y="292" width="312" height="52" rx="7" stroke-width="0.5"/><text class="th" x="216" y="314" text-anchor="middle">Signal Ingestion Agent</text><text class="ts" x="216" y="332" text-anchor="middle">Normalises · source scoring · batch ingest</text></g>
+<g class="c-blue"><rect x="388" y="292" width="232" height="52" rx="7" stroke-width="0.5"/><text class="th" x="504" y="314" text-anchor="middle">Verification Agent</text><text class="ts" x="504" y="332" text-anchor="middle">Credibility · dedup · misinfo filter</text></g>
+
+<line x1="340" y1="344" x2="340" y2="364" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+<text class="ts" x="340" y="360" text-anchor="middle" style="fill:#999">Phase 2: ParallelAgent</text>
+<line x1="160" y1="364" x2="520" y2="364" stroke="#ccc" stroke-width="0.5"/>
+<line x1="216" y1="364" x2="216" y2="384" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="464" y1="364" x2="464" y2="384" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+<g class="c-teal"><rect x="60" y="384" width="312" height="52" rx="7" stroke-width="0.5"/><text class="th" x="216" y="406" text-anchor="middle">Triage Agent</text><text class="ts" x="216" y="424" text-anchor="middle">P1–P4 priority · severity scoring · clustering</text></g>
+<g class="c-teal"><rect x="388" y="384" width="232" height="52" rx="7" stroke-width="0.5"/><text class="th" x="504" y="406" text-anchor="middle">Medical Agent</text><text class="ts" x="504" y="424" text-anchor="middle">Hospital capacity · patient routing</text></g>
+
+<line x1="340" y1="436" x2="340" y2="456" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+<text class="ts" x="340" y="452" text-anchor="middle" style="fill:#999">Phase 3: SequentialAgent</text>
+
+<g class="c-amber"><rect x="140" y="460" width="400" height="48" rx="7" stroke-width="0.5"/><text class="th" x="340" y="480" text-anchor="middle">Resource Allocator Agent</text><text class="ts" x="340" y="498" text-anchor="middle">Proximity match · HITL gate (Tier 1/2/3) · dispatch</text></g>
+<line x1="340" y1="508" x2="340" y2="524" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="140" y="524" width="400" height="48" rx="7" stroke-width="0.5"/><text class="th" x="340" y="544" text-anchor="middle">Comms Coordinator + Routing Agent</text><text class="ts" x="340" y="562" text-anchor="middle">NDMA · NDRF · hospitals · PII redacted · route calc</text></g>
+<line x1="340" y1="572" x2="340" y2="588" class="arr" stroke-width="0.8" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="140" y="588" width="400" height="48" rx="7" stroke-width="0.5"/><text class="th" x="340" y="608" text-anchor="middle">Situation Reporter Agent</text><text class="ts" x="340" y="626" text-anchor="middle">Common Operating Picture · live SITREP</text></g>
+
+<line x1="340" y1="636" x2="340" y2="656" class="arr" marker-end="url(#arrow)" stroke-width="1"/>
+
+<g class="c-red"><rect x="30" y="656" width="620" height="48" rx="8" stroke-width="0.5"/><text class="th" x="340" y="676" text-anchor="middle">Security &amp; Governance Layer</text><text class="ts" x="340" y="694" text-anchor="middle">HITL Gate · Immutable Audit Trail · Credibility Scoring · PII Redaction</text></g>
+
+<line x1="340" y1="704" x2="340" y2="724" class="arr" marker-end="url(#arrow)" stroke-width="1"/>
+
+<g class="c-gray"><rect x="30" y="724" width="298" height="48" rx="8" stroke-width="0.5"/><text class="th" x="179" y="744" text-anchor="middle">FastAPI + WebSockets</text><text class="ts" x="179" y="762" text-anchor="middle">REST API · batch processor · Docker</text></g>
+<g class="c-gray"><rect x="352" y="724" width="298" height="48" rx="8" stroke-width="0.5"/><text class="th" x="501" y="744" text-anchor="middle">React Dashboard</text><text class="ts" x="501" y="762" text-anchor="middle">Leaflet map · Agent panel · HITL modal</text></g>
+
+<text class="ts" x="340" y="800" text-anchor="middle" style="fill:#999">India scenarios: Kutch M6.8 · Delhi M5.9 · Mumbai M5.5 | 22/22 tests passing | Cloud Run ready</text>
+</svg>

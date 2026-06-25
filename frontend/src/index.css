@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aurora-bg:      #0a0f1e;
+  --color-aurora-surface: #111827;
+  --color-aurora-card:    #1a2236;
+  --color-aurora-border:  #1e3a5f;
+  --color-aurora-accent:  #0ea5e9;
+  --color-aurora-green:   #10b981;
+  --color-aurora-amber:   #f59e0b;
+  --color-aurora-red:     #ef4444;
+}
+
+body {
+  background-color: var(--color-aurora-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+}
+
+.leaflet-container {
+  background: #0a0f1e !important;
+}
+.leaflet-tile {
+  filter: brightness(0.7) saturate(0.5);
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-aurora-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-aurora-border); border-radius: 2px; }
