@@ -280,7 +280,7 @@ aurora/
 
 ## 📹 Demo Video
 
-[Watch 5-minute demo →](#) *(add YouTube link after recording)*
+[Watch 5-minute demo](https://youtu.be/jIDXM4iOL18)
 
 Scenario: Aegean Sea M6.8 Earthquake — 4 signal waves, 8 agents live, HITL approval, audit trail.
 
