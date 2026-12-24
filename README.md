@@ -3,7 +3,7 @@
 > **Kaggle AI Agents Intensive — Vibe Coding Capstone**  
 > Multi-agent AI system for real-time disaster response coordination in India
 
-[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://python.org)
 [![ADK](https://img.shields.io/badge/Google_ADK-2.3.0-orange)](https://google.github.io/adk-docs/)
 [![Gemini](https://img.shields.io/badge/Gemini-2.0_Flash-green)](https://deepmind.google/technologies/gemini/)
 [![Tests](https://img.shields.io/badge/Tests-22%2F22_passing-brightgreen)](#)
@@ -13,7 +13,7 @@
 
 ## 🎯 Problem Statement
 
-During natural disasters in India — earthquakes, floods, cyclones — emergency coordinators face **information overload**. The 2001 Bhuj earthquake (M7.7, Gujarat) killed 20,000 people. Studies show **4 hours passed** before coordinators had a clear situational picture.
+During natural disasters in India — earthquakes, floods, cyclones — emergency coordinators face **information overload**. The 2001 Bhuj earthquake (M7.7, Gujarat) killed 20,000 people. It can take hours before coordinators have a clear picture of the situation.
 
 **AURORA aims to cut coordination time from hours to minutes** using 8 specialized ADK agents powered by Gemini 2.0 Flash.
 
@@ -93,7 +93,7 @@ AURORA **inverts this gravity**: agents pull data from all sources simultaneousl
 
 | Traditional | AURORA |
 |-------------|--------|
-| 4 hours to first SITREP | ~4 minutes end-to-end |
+| 4 hours to first SITREP | ~4 seconds in the demo run |
 | Single coordinator bottleneck | 8 parallel specialist agents |
 | Social media ignored (too noisy) | Credibility-scored, misinfo filtered |
 | Resource decisions by committee | ADK LlmAgent reasoning + HITL gate |
@@ -117,7 +117,7 @@ Resources seeded with real locations: NDRF battalion (Gandhinagar), IAF helicopt
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.12+
+- Python 3.11+
 - Node.js 18+
 - Google API key — free at [aistudio.google.com](https://aistudio.google.com)
 
@@ -196,6 +196,7 @@ docker-compose up
 
 ```bash
 cd backend
+pip install pytest pytest-asyncio
 python -m pytest tests/test_aurora.py -v
 # Expected: 22 passed
 ```
@@ -262,8 +263,6 @@ aurora/
 | Agency notifications | 12+ |
 | Audit trail entries | 212+ |
 | Pipeline time | ~4 seconds |
-| Traditional coordination | 2–4 hours |
-| Speed improvement | ~3,600× |
 
 ---
 
