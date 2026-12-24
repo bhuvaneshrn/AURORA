@@ -93,7 +93,7 @@ AURORA **inverts this gravity**: agents pull data from all sources simultaneousl
 
 | Traditional | AURORA |
 |-------------|--------|
-| 4 hours to first SITREP | ~4 seconds in the demo run |
+| Hours to first SITREP | ~4 seconds in the demo run |
 | Single coordinator bottleneck | 8 parallel specialist agents |
 | Social media ignored (too noisy) | Credibility-scored, misinfo filtered |
 | Resource decisions by committee | ADK LlmAgent reasoning + HITL gate |
