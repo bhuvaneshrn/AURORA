@@ -15,7 +15,7 @@
 
 During natural disasters in India — earthquakes, floods, cyclones — emergency coordinators face **information overload**. The 2001 Bhuj earthquake (M7.7, Gujarat) killed 20,000 people. Studies show **4 hours passed** before coordinators had a clear situational picture.
 
-**AURORA compresses 4 hours of coordination into 4 minutes** using 8 specialized ADK agents powered by Gemini 2.0 Flash.
+**AURORA aims to cut coordination time from hours to minutes** using 8 specialized ADK agents powered by Gemini 2.0 Flash.
 
 ---
 
@@ -125,8 +125,8 @@ Resources seeded with real locations: NDRF battalion (Gandhinagar), IAF helicopt
 
 ```bash
 # 1. Clone
-git clone https://github.com/your-username/aurora
-cd aurora
+git clone https://github.com/bhuvaneshrn/AURORA.git
+cd AURORA
 
 # 2. Environment
 cp .env.example .env
@@ -147,16 +147,16 @@ cd ..
 
 ```powershell
 # Terminal 1 — Backend
-cd aurora\backend
+cd AURORA\backend
 $env:PYTHONPATH = "."
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
 # Terminal 2 — Frontend
-cd aurora\frontend
+cd AURORA\frontend
 npm run dev
 
 # Terminal 3 — Earthquake Demo
-cd aurora\backend
+cd AURORA\backend
 $env:PYTHONPATH = "."
 python scripts\simulate_disaster.py --scenario kutch
 ```
